@@ -74,7 +74,13 @@
     "typing that sudo password IS the approval.",
     "",
     "Only `run` is gated. list_items and list_fields return names, never values,",
-    "so gating them would add friction without adding safety."
+    "so gating them would add friction without adding safety.",
+    "",
+    "store_enabled gates the `store` tool the same way require_unlock gates",
+    "`run`: writing is a strictly larger power than reading, so it is opt-in",
+    "per vault rather than assumed alongside read access. It defaults off, and",
+    "turning it on still needs a service account with write scope of its own --",
+    "the flag only lets the broker try."
   ],
 
   "_vault_naming_comment": [
@@ -88,7 +94,7 @@
     "Dev":        {"vault": "Acme - Dev",        "token": "Dev",        "port": 8770},
     "Staging":    {"vault": "Acme - Staging",    "token": "Staging",    "port": 8771},
     "Production": {"vault": "Acme - Production", "token": "Production", "port": 8772,
-                   "require_unlock": true},
+                   "require_unlock": true, "store_enabled": true},
     "Infra":      {"vault": "Acme - Infra",      "token": "Infra",      "port": 8773,
                    "require_unlock": true}
   }
