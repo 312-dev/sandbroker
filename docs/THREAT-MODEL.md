@@ -181,7 +181,9 @@ of them are registered.
 read afterwards. That is intentional: everything returned to the agent must come
 back through the redactor, and a file on disk would be a way around it.
 `curl -v 2>/tmp/log` would otherwise park an `Authorization` header somewhere
-nothing scrubs.
+nothing scrubs. `TemporaryFileSystem=/dev/shm:mode=1777` closes the same door on
+`/dev/shm`, which is a separate mount that `PrivateTmp` does not touch, so the
+guarantee covers both `/tmp` and `/dev/shm`.
 
 The consequence is that large responses have to be reduced inside the command
 (`jq`, `grep`, `head`) rather than staged through a file. That is a real cost,

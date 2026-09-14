@@ -26,7 +26,16 @@ NoNewPrivileges=yes
 # agent must come back through the redactor, and a file on disk would be a way
 # around it -- `curl -v 2>/tmp/log` would otherwise park an Authorization header
 # somewhere unscrubbed. Pipe through jq or grep inside the command instead.
+#
+# PrivateTmp does not reach /dev/shm, which is a separate mount and not part of
+# /tmp at all, so a command could still drop a file there for an ordinary shell
+# to read straight back -- the same hole the paragraph above describes, one
+# mount point over. TemporaryFileSystem gives the unit its own private
+# /dev/shm the same way PrivateTmp gives it a private /tmp; systemd 257 adds
+# PrivateTmp=disconnected to cover both with one directive, but this box runs
+# systemd 255, so the two lines stay separate until it upgrades.
 PrivateTmp=yes
+TemporaryFileSystem=/dev/shm:mode=1777
 ProtectSystem=strict
 ProtectHome=read-only
 ProtectKernelTunables=yes
